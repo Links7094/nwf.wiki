@@ -1,4 +1,5 @@
-# Config
+# Database Access For Postgres
+## Config
 Configure your db connection parameters in webserver.config.xml
 ```xml
 <config>
@@ -11,7 +12,7 @@ Configure your db connection parameters in webserver.config.xml
     </table>  
   </config>
 ```
-# Generate SQL
+## Generate SQL
 You can use sqlGenerator to create some simple sql script.
 Before you create INSERT or UPDATE sql,you need to create a lua file for db entity like this  
 ```lua
@@ -45,17 +46,17 @@ sql = sqlGenerator:select(" s.name , s.age ")
 		  :where(nil,"create_time = now()")
 		  :get();
 ```
-#  Use DbTemplete
+##  Use DbTemplete
 ```lua
 local dbTemplate = commonlib.gettable("nwf.db.dbTemplate");
 ```
-## Basic Usage
+### Basic Usage
 ```lua
 dbTemplate.execute(sql)
 dbTemplate.executeWithTransaction(sql1,sql2,...)
 ```
 
-## Release Control For Connection Object
+### Release Control For Connection Object
 ```lua
 dbTemplate.executeWithReleaseCtrl(sql, conn, release ,openTransaction)
 
@@ -67,11 +68,11 @@ dbTemplate.executeWithReleaseCtrl(sql2, conn, false, openTransaction)
 dbTemplate.executeWithReleaseCtrl(sqlN, conn, true, openTransaction)
 ```
 
-## Association
-### Tips
+### Association
+#### Tips
 * set alias for field, [mainTbPrefix_alias], [fromTbPrefix1_alias], [fromTbPrefix2_alias]...
-* db table have to contains id field and must query it
-* tbAliasPrefix = {mainTbPrefix，fromTbPrefix1，fromTbPrefix2, ...}
+* primary key set alias like mainTbPrefix_id, fromTbPrefix1_id ...
+* tbAliasPrefix = {mainTbPrefix, fromTbPrefix1, fromTbPrefix2, ...}
 * if you want query without association , set tbAliasPrefix = nil 
 
 ```lua
@@ -93,10 +94,10 @@ local sql = SELECT c.id as class_id,
 local data,err = dbTemplate:queryFirst(sql, {"class","student","xxx"});
 ```
 
-## Pagination
-### Tips
+### Pagination
+#### Tips
 * countSql can not be nil, pageIndex and pageSize must lager than 0
-* LIMIT %d OFFSET %d
+* use `LIMIT %d OFFSET %d` in your sql
 ```lua
 dbTemplate:queryList(sql, tbAliasPrefix, countSql, pageIndex, pageSize)
 
