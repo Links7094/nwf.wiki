@@ -96,7 +96,7 @@ local data,err = dbTemplate:queryFirst(sql, {"class","student","xxx"});
 
 ### Pagination
 #### Tips
-* countSql can not be nil, pageIndex and pageSize must lager than 0
+* `countSql` can not be nil, `pageIndex` and `pageSize` must lager than 0
 * use `LIMIT %d OFFSET %d` in your sql
 ```lua
 dbTemplate:queryList(sql, tbAliasPrefix, countSql, pageIndex, pageSize)
