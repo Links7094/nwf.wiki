@@ -1,3 +1,16 @@
+# Config
+Configure your db connection parameters in webserver.config.xml
+```xml
+<config>
+    <table name='db'>
+      <string name='host'>127.0.0.1</string>
+      <string name='user_name'>postgres</string>
+      <string name='user_password'>123456</string>
+      <string name='database'>test</string>
+      <string name='port'>5432</string>
+    </table>  
+  </config>
+```
 # Generate SQL
 You can use sqlGenerator to create some simple sql script.
 Before you create INSERT or UPDATE sql,you need to create a lua file for db entity like this  
